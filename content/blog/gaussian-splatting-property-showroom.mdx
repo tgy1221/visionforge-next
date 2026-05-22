@@ -1,0 +1,85 @@
+---
+title: "Why your property showroom should use Gaussian Splatting (and what it actually costs)"
+description: "Matterport scans cost RM 8–15k per unit and look dated. Gaussian Splatting walkthroughs look better and cost a fraction. Real comparison, real workflow, real numbers."
+date: "2026-05-22"
+readTime: "8 min read"
+category: "Industry"
+---
+
+If you're marketing a residential development, hotel, or commercial space in Malaysia in 2026, you have three realistic options for virtual representation: high-end photography, Matterport, and the newer **3D Gaussian Splatting** walkthrough. The third option is the interesting one because it didn't exist commercially two years ago and most marketing teams haven't seen it yet.
+
+This post is the actual comparison — quality, cost, workflow, deliverables — for a developer deciding which to commission.
+
+## Quick technical primer
+
+**Photography** is photography. The viewer sees flat 2D images. No navigation, unlimited quality.
+
+**Matterport** uses a 360° camera at fixed positions, then stitches images into a navigable tour. You can teleport between capture points and pan around at each one. Movement is restricted to those points.
+
+**Gaussian Splatting** reconstructs the entire 3D space from a video walkthrough. The output is a continuous 3D scene — you can move freely anywhere, view from any angle, even ones the camera never visited. Visual quality is photorealistic because the rendering is based on real captured imagery, not 3D models.
+
+The key technical difference: Matterport gives you a graph of discrete viewpoints; Gaussian Splatting gives you a continuous 3D field. It's the difference between looking at a slideshow of a room and walking through it.
+
+## Side-by-side comparison
+
+| | Photography | Matterport | Gaussian Splatting |
+|---|---|---|---|
+| Cost per unit | RM 1.5–4k | RM 8–15k | **RM 3–8k** |
+| Free navigation | No | Teleport only | **Yes (continuous)** |
+| Visual realism | Highest (static) | Medium | **High (dynamic)** |
+| Capture time | 2–4 hours | 4–8 hours | **1–2 hours** |
+| Delivery time | 2–3 days | 2–3 days | 3–5 days |
+| Embeds anywhere? | Yes | iframe | iframe + web viewer |
+| Looks dated by 2027? | No | Already starting | **No (state of art)** |
+
+Gaussian Splatting beats Matterport on cost, capture time, navigation, and future-proofing. It loses slightly on first-load file size, and it's newer so fewer agencies can deliver it well.
+
+> "If you would not buy a Matterport scan today, you definitely should not buy one in 2027 — the technology has been visibly leapfrogged."
+
+## What it looks like for a real project
+
+A property developer launching a development with 50 show units across two tower types wants virtual walkthroughs of representative units.
+
+**Option A — Matterport:**
+- Cost: RM 10k × 8 units = **RM 80,000**
+- Capture: 8 days, delivery: 2 weeks
+- Buyers see: 8 navigable tours with teleport-to-viewpoint UX
+
+**Option B — Gaussian Splatting:**
+- Cost: RM 5k × 8 units + RM 1.5k/month hosting = **RM 40,000 + RM 18k/year**
+- Capture: 4 days, delivery: 2 weeks
+- Buyers see: 8 continuous 3D walkthroughs with free movement, embeddable anywhere, WhatsApp shareable
+
+For this scenario, Gaussian Splatting costs roughly half over the first year, captures faster, and produces a better viewing experience.
+
+## The workflow
+
+From the developer's side, an engagement looks like:
+
+1. **Site visit + capture** — One person, one phone or compact camera, 30–90 minutes per unit. No specialised hardware.
+2. **Processing** — 24–48 hours of GPU compute to reconstruct the 3D scene. Happens on our infrastructure.
+3. **Web viewer setup** — Embeddable interactive viewer (iframe) that runs in any modern browser, including phones.
+4. **Handoff** — Embed code, raw scene files (no vendor lock-in), basic analytics.
+
+## What the technology cannot yet do
+
+Being honest:
+
+- **Outdoor scenes are harder than interiors.** Moving plants, changing light, and large spaces all degrade quality.
+- **Reflective surfaces** (mirrors, polished marble, large windows) can produce artifacts.
+- **First load on low-end phones** can take a few seconds. We optimise file sizes but it's not as instant as a JPEG.
+
+If your buyer audience is heavily entry-level phones, we'll tell you to also maintain a 2D photo gallery for graceful degradation.
+
+## Why we can deliver this in Malaysia
+
+Vision Forge's founder did peer-reviewed research on 4D scene reconstruction — the temporal extension of Gaussian Splatting — at Monash University Malaysia, published at AAAI 2026. We have the technical depth to handle edge cases that off-the-shelf consumer tools fail on.
+
+For Malaysian developers:
+- Local capture (Klang Valley, Penang, JB) — no overseas coordination
+- Local pricing, local invoicing, local support
+- Open file formats — take the scene to any other vendor later
+
+---
+
+*If you're planning new property captures in 2026, we offer a free pilot on one unit in exchange for case study rights. The first developer per quarter.*

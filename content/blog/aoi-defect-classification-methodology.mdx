@@ -1,0 +1,108 @@
+---
+title: "How we'd improve your AOI defect classification by 10% in 6 weeks"
+description: "A step-by-step technical walkthrough of how we approach automated optical inspection improvement engagements — data audit, baseline, augmentation, training, deployment."
+date: "2026-05-22"
+readTime: "11 min read"
+category: "Methodology"
+---
+
+This post is written for inspection engineers, yield engineers, and process owners at OSAT and EMS companies who already run an AOI line and suspect their defect classifier is leaving accuracy on the table.
+
+Short answer: **often yes — but only if certain conditions about your data and baseline are true.** Long answer below.
+
+## Step 0 — What "10% improvement" actually means
+
+Before any engagement starts, we agree on what we're measuring. "Accuracy" in defect classification is rarely a single number that matters. The numbers that actually drive business outcomes are:
+
+- **False escape rate (FER)** — defective parts that pass inspection. Finance and quality care about this.
+- **False positive rate (FPR)** — good parts flagged as defective, requiring manual re-inspection. Operations cares about this.
+- **Per-class recall** — especially for rare defect types you've historically struggled to catch.
+- **Generalisation to new product lines** — how well the classifier holds up on variants not in the original training set.
+
+"10% improvement" is a placeholder. The contract specifies a specific metric on a specific held-out test set with a specific acceptance threshold.
+
+## Step 1 — Data audit (week 1)
+
+The single biggest predictor of whether we can deliver improvement is the state of your training data. We spend the first week before any modeling looking at it.
+
+We look at:
+- Total dataset size and class distribution (pass vs each defect class)
+- Image quality consistency — focus, lighting, sensor variance across the line
+- Label quality — sample 200 images per class and re-annotate; measure agreement rate
+- Product line coverage — is your training data dominated by one product variant?
+- Temporal drift — is recent production data different from historical training data?
+
+We have walked into engagements where the "training set" turned out to be 70% the same product line, with a 12% label disagreement rate when re-annotated. In that case, the right answer is not "train a new model" — it's "fix your labels and broaden the dataset." We tell clients that, even if it means the engagement scope shifts.
+
+## Step 2 — Baseline benchmarking (week 1)
+
+We retrain a baseline model on your existing data to confirm we can reproduce your current production accuracy. This is non-negotiable. If we can't match your baseline, we don't know what we're improving against.
+
+The baseline is usually an `EfficientNet-B0` or `B3` depending on your data size and image resolution:
+
+```python
+model = timm.create_model('efficientnet_b3', pretrained=True, num_classes=N_CLASSES)
+trainer = Trainer(
+    train_loader=loader_train,
+    val_loader=loader_val,
+    optimizer=AdamW(model.parameters(), lr=1e-4, weight_decay=1e-5),
+    scheduler=CosineAnnealingLR(...),
+    metrics={'per_class_recall', 'fer', 'fpr'},
+)
+baseline_metrics = trainer.fit(epochs=30, early_stop_patience=5)
+```
+
+By end of week 1 we have a confidence interval on your current model's accuracy, a parallel baseline we trained ourselves, and written agreement on exactly which metric we're optimising.
+
+## Step 3 — Augmentation strategy (weeks 2–3)
+
+For semiconductor inspection, the highest-leverage intervention almost always comes from augmentation, not architecture changes.
+
+### Classical augmentation
+
+Standard augmentation works, but the defaults are wrong for inspection imagery:
+
+- **Rotation** — full 360° if components can be inserted in any orientation; constrained to ±5° if orientation is controlled. Wrong assumption here is a common source of accuracy loss.
+- **Brightness/contrast jitter** — calibrated to the actual variance of your inspection cameras. We measure it directly rather than guessing.
+- **Random erasing** — surprisingly useful for forcing the model to not rely on a single localised feature.
+
+### Synthetic defect injection
+
+This is where the biggest wins live for rare defect classes. If you have 12 examples of a particular crack pattern in your entire dataset, no amount of resampling will generalise. We synthesise additional examples by inserting realistic defect patterns into known-good images.
+
+> "If you have fewer than 50 examples of a defect class, the model isn't learning it — it's memorising those 50 specific images. Synthetic augmentation is how you actually teach the class."
+
+## Step 4 — Training (weeks 3–4)
+
+### Class balancing
+
+Semiconductor inspection datasets are absurdly imbalanced — pass classes outnumber defects 1000:1 or worse. We use a combination of **weighted sampling** and **focal loss** to force the model to actually learn defect features.
+
+### Ensembling
+
+We typically train 3–5 models with different seeds and average their predictions. This gives 1–3% additional accuracy at the cost of ~3× inference latency. For inspection lines that already have GPU resources, this is almost always a win.
+
+## Step 5 — Deployment & validation (weeks 5–6)
+
+This is where most "AI projects" fail. Common failure modes:
+
+- **Image preprocessing mismatch** — training pipeline normalises differently than the deployed pipeline.
+- **Resolution mismatch** — model expects 384×384, deployment feeds it 512×512 unscaled.
+- **Color space drift** — RGB vs BGR, sRGB vs linear, 8-bit vs 16-bit. All real bugs we've debugged.
+- **Hardware variance** — different GPU in production rounds floats slightly differently.
+
+We ship the model with an explicit **inference contract** — a Python module that takes raw camera output and returns predictions, with all preprocessing internal to that module. We validate on production data *before* claiming success.
+
+## What we expect to achieve
+
+For a well-scoped engagement on a system that hasn't been re-evaluated in 12+ months:
+
+- **10–20% reduction in false positive rate** — the most common quick win, drives operational labour savings immediately.
+- **5–15% improvement in per-class recall** on the 2–3 worst-performing defect classes.
+- **Materially better generalisation** to new product variants.
+
+We do not promise specific numbers without seeing your data. We do promise to tell you honestly during week 1 whether the engagement is going to hit the target.
+
+---
+
+*If you're considering an AOI improvement engagement, the most useful first step is a free 30-minute call where we walk through your current setup and tell you whether the constraints are addressable.*
