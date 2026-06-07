@@ -18,6 +18,8 @@ interface ExtractResult {
   videoStreams?: VideoStream[];
   tags?: string[];
   rawStateFound?: boolean;
+  blocked?: boolean;
+  proxyUsed?: boolean;
   error?: string;
 }
 
@@ -114,8 +116,23 @@ export default function XhsExtractor() {
               <p className="text-red-400 font-semibold mb-1">Extraction failed</p>
               <p className="text-red-300/70 text-sm font-mono">{err}</p>
               <p className="text-slate-500 text-xs mt-3">
-                XHS may require login cookies for some notes, or the URL format was not recognised.
+                XHS may have blocked the request. Set <code className="text-slate-400">XHS_PROXY_URL</code> in <code className="text-slate-400">.env.local</code> to route through a proxy.
               </p>
+            </div>
+          )}
+
+          {/* Soft block warning */}
+          {result?.blocked && (
+            <div className="bg-amber-950/40 border border-amber-500/30 rounded-2xl p-5 flex gap-3">
+              <span className="text-amber-400 text-lg shrink-0">⚠</span>
+              <div>
+                <p className="text-amber-300 font-semibold text-sm mb-1">XHS returned a gated page</p>
+                <p className="text-amber-200/60 text-xs leading-relaxed">
+                  The note content could not be fully extracted — XHS may be rate-limiting this server IP.
+                  Set <code className="text-amber-300/70">XHS_PROXY_URL=http://user:pass@host:port</code> in <code className="text-amber-300/70">.env.local</code> to route requests through a proxy and bypass IP-level blocks.
+                  Your account is never used.
+                </p>
+              </div>
             </div>
           )}
 
@@ -219,19 +236,27 @@ export default function XhsExtractor() {
               )}
 
               {/* Resolved URL */}
-              {result.resolvedUrl && (
-                <div className="bg-ink-900 border border-subtle rounded-xl p-4">
-                  <p className="text-slate-500 text-xs mb-1">Resolved URL</p>
-                  <a
-                    href={result.resolvedUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-slate-400 text-xs font-mono hover:text-accent-400 transition-colors break-all"
-                  >
-                    {result.resolvedUrl}
-                  </a>
+              <div className="bg-ink-900 border border-subtle rounded-xl p-4 space-y-2">
+                {result.resolvedUrl && (
+                  <div>
+                    <p className="text-slate-500 text-xs mb-1">Resolved URL</p>
+                    <a
+                      href={result.resolvedUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-400 text-xs font-mono hover:text-accent-400 transition-colors break-all"
+                    >
+                      {result.resolvedUrl}
+                    </a>
+                  </div>
+                )}
+                <div className="flex items-center gap-2 pt-1">
+                  <span className={`w-2 h-2 rounded-full ${result.proxyUsed ? "bg-emerald-400" : "bg-slate-600"}`} />
+                  <p className="text-xs text-slate-500">
+                    {result.proxyUsed ? "Routed via proxy (XHS_PROXY_URL)" : "Direct fetch — no account used · set XHS_PROXY_URL for IP rotation"}
+                  </p>
                 </div>
-              )}
+              </div>
 
             </div>
           )}
