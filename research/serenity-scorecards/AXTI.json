@@ -1,0 +1,54 @@
+{
+  "ticker": "AXTI",
+  "company": "AXT Inc",
+  "market": "US/Nasdaq",
+  "as_of": "2026-06-07",
+  "notes": "Serenity bottleneck scorecard. 0 = absent, 5 = very strong. Net = sum(factors) - sum(penalties) = 32 - 22 = 10. Canonical scoring via scripts/serenity_scorecard.py in muxuuu/serenity-skill. Thesis: deepest PHYSICAL chokepoint on the board (InP substrate, 60-70% global share) but the equity has re-rated past fair value AND the whole thesis is hostage to a single China export-permit decision. 'Right asset, wrong price, asymmetric downside.'",
+  "factors": {
+    "demand_inflection": 5,
+    "architecture_coupling": 5,
+    "chokepoint_severity": 5,
+    "supplier_concentration": 5,
+    "expansion_difficulty": 4,
+    "evidence_quality": 4,
+    "valuation_disconnect": 1,
+    "catalyst_timing": 3
+  },
+  "penalties": {
+    "dilution_financing": 4,
+    "governance": 2,
+    "geopolitics": 5,
+    "liquidity": 1,
+    "hype_risk": 3,
+    "accounting_quality": 2,
+    "cyclicality": 3,
+    "alternative_design_risk": 2
+  },
+  "evidence": [
+    {
+      "claim": "InP demand ~700-800k wafers/mo vs ~400k global supply; spot market near zero",
+      "source": "Digitimes / TrendForce 2025-2026 InP supply coverage",
+      "strength": "analysis"
+    },
+    {
+      "claim": "All production in China (Tongmei); exports need MOFCOM permits; EU/JP/UK/Canada granted, US in final review",
+      "source": "AXT 10-K risk factors + export-permit 8-Ks (EDGAR CIK 1051627)",
+      "strength": "primary"
+    },
+    {
+      "claim": "Raised ~$632M equity (incl. tranche priced $64.25) to double InP capacity by end-2026; Q1-2026 net loss ~$1.6M",
+      "source": "AXT 424B5 prospectus + Q1-2026 8-K (EDGAR); reported via media",
+      "strength": "media"
+    },
+    {
+      "claim": "Stock ~$140; 11-analyst avg PT ~$89.51 (implies ~-36%)",
+      "source": "Analyst consensus, mid-2026",
+      "strength": "media"
+    }
+  ],
+  "what_could_weaken_view": [
+    "China withholds US export permits -> $100M+ backlog unshippable, Sumitomo captures share (geopolitics, binary)",
+    "Further equity issuance dilutes per-share value before earnings inflect (dilution_financing)",
+    "InP capacity gap closes faster than the share price assumes, compressing the scarcity premium"
+  ]
+}

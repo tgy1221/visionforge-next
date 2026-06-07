@@ -1,0 +1,49 @@
+{
+  "ticker": "FN",
+  "company": "Fabrinet",
+  "market": "US/NYSE",
+  "as_of": "2026-06-07",
+  "notes": "Serenity bottleneck scorecard. 0 = absent, 5 = very strong. Net = sum(factors) - sum(penalties) = 31 - 11 = 20. Canonical scoring via scripts/serenity_scorecard.py in muxuuu/serenity-skill. Thesis: 'quality chokepoint at a sane price' -- the de facto optical contract-manufacturer that assembles/tests for Lumentum, Coherent and others; profitable, low dilution, not priced like a lottery ticket.",
+  "factors": {
+    "demand_inflection": 5,
+    "architecture_coupling": 4,
+    "chokepoint_severity": 4,
+    "supplier_concentration": 4,
+    "expansion_difficulty": 3,
+    "evidence_quality": 5,
+    "valuation_disconnect": 3,
+    "catalyst_timing": 3
+  },
+  "penalties": {
+    "dilution_financing": 0,
+    "governance": 1,
+    "geopolitics": 2,
+    "liquidity": 1,
+    "hype_risk": 1,
+    "accounting_quality": 1,
+    "cyclicality": 2,
+    "alternative_design_risk": 3
+  },
+  "evidence": [
+    {
+      "claim": "FQ1-2026 revenue ~$978.1M vs $804.2M YoY (+22%), consistently profitable",
+      "source": "Fabrinet FQ1-2026 results (EDGAR CIK FN 10-Q); reported via financial media",
+      "strength": "media"
+    },
+    {
+      "claim": "De facto contract manufacturer assembling/testing optics for Lumentum and Coherent",
+      "source": "Industry coverage, OFC 2026 reporting",
+      "strength": "analysis"
+    },
+    {
+      "claim": "Thailand-based, low single-customer dilution risk; buys back stock",
+      "source": "Fabrinet 10-K capital allocation disclosure (to verify on EDGAR)",
+      "strength": "media"
+    }
+  ],
+  "what_could_weaken_view": [
+    "CPO matures enough that hyperscalers in-source packaging, eroding the assembly toll (alternative_design_risk)",
+    "Customer concentration: a step-down at Lumentum/Coherent flows straight through to FN volume",
+    "Optics cycle rolls over before CPO volume arrives, exposing cyclicality"
+  ]
+}
