@@ -50,6 +50,7 @@ export function Nav() {
           <Link href="/#process"  className="hover:text-white transition-colors">Process</Link>
           <Link href="/blog"      className="hover:text-white transition-colors">Blog</Link>
           <Link href="/#faq"      className="hover:text-white transition-colors">FAQ</Link>
+          <Link href="/xhs"       className="hover:text-white transition-colors text-accent-400">XHS ↗</Link>
         </div>
 
         {/* CTA */}
