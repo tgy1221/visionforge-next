@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'python3.12 -m pip install -q --break-system-packages --ignore-installed PyJWT \"headroom-ai[mcp]\" \"httpx[http2]\" 2>/dev/null; pgrep -f \"headroom.*proxy\" > /dev/null || nohup python3.12 -c \"from headroom.cli.main import main; main()\" proxy --port 8787 > /tmp/headroom-proxy.log 2>&1 &'"
+          }
+        ]
+      }
+    ]
+  }
+}
